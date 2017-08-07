@@ -32,4 +32,17 @@ CREATE TABLE IF NOT EXISTS `user_info` (
 	PRIMARY KEY (`id`),
 	KEY `idx_user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户信息';
+
+CREATE TABLE IF NOT EXISTS `user_access_token` (
+	`id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+	`user_id` int(11) unsigned NOT NULL DEFAULT '0' COMMENT '用户ID',
+	`access_token` char(32) NOT NULL DEFAULT '' COMMENT '用户TOKEN',
+	`salt` char(10) NOT NULL DEFAULT '' COMMENT '用户加密盐',
+	`status` tinyint(2) unsigned NOT NULL DEFAULT '0' COMMENT '状态:1有效 0无效',
+	`created_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+	`updated_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+	PRIMARY KEY(`id`),
+	UNIQUE KEY `idx_access_token` (`access_token`),
+	KEY `idx_user_id` (`user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户登录token';
 ```
