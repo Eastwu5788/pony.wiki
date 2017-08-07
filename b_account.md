@@ -24,7 +24,7 @@ CREATE TABLE IF NOT EXISTS `user_info` (
 	`user_id` int(11) unsigned NOT NULL DEFAULT '0' COMMENT '用户ID',
 	`role_id` smallint(6) unsigned NOT NULL DEFAULT '0' COMMENT '角色ID',
 	`nick_name` varchar(40) NOT NULL DEFAULT '' COMMENT '昵称',
-	`gender` tinyint(2) unsigned NOT NULL DEFAULT '0' COMMENT '性别:0未知1男2女3其它'，
+	`gender` tinyint(2) unsigned NOT NULL DEFAULT '0' COMMENT '性别:0未知1男2女3其它',
 	`avatar` bigint(20) unsigned NOT NULL DEFAULT '0' COMMENT '头像',
 	`status` tinyint(2) unsigned NOT NULL DEFAULT '0' COMMENT '状态:1有效 0无效',
 	`created_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
