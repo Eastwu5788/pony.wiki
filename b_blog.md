@@ -43,6 +43,18 @@ CREATE TABLE IF NOT EXISTS `blog_comment` (
 	KEY `idx_share_user` (`share_id`, `user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='博客文章评论';
 
+# 用户评论点赞表
+CREATE TABLE IF NOT EXISTS `comment_like` (
+	`id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+	`comment_id` bigint(20) unsigned NOT NULL DEFAULT '0' COMMENT '评论ID',
+	`user_id` int(11) unsigned NOT NULL DEFAULT '0' COMMENT '点赞用户ID',
+	`status` tinyint(2) unsigned NOT NULL DEFAULT '0' COMMENT '状态1有效0无效',
+	`created_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+	`updated_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+	PRIMARY KEY(`id`),
+	KEY `idx_comment_user` (`comment_id`, `user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='评论点赞表';
+
 # 用户点赞表
 CREATE TABLE IF NOT EXISTS `blog_like` (
 	`id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
