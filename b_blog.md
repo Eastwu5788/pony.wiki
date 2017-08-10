@@ -140,4 +140,7 @@ CREATE TABLE IF NOT EXISTS `home_recommend` (
 	PRIMARY KEY(`id`),
 	KEY `idx_share_id` (`share_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='首页推荐表';
+
+# 追加用户评论的回复
+ALTER TABLE `blog_comment` ADD COLUMN `reply_user_id` int(11) unsigned NOT NULL DEFAULT '0' COMMENT '回复用户ID' after `reply_id`;
 ```
