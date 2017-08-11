@@ -45,4 +45,16 @@ CREATE TABLE IF NOT EXISTS `user_access_token` (
 	UNIQUE KEY `idx_access_token` (`access_token`),
 	KEY `idx_user_id` (`user_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户登录token';
+
+# 用户关注表
+CREATE TABLE IF NOT EXISTS `user_follow` (
+	`id` bigint(20) unsigned NOT NULL AUTO_INCREMENT,
+	`user_id` int(11) unsigned NOT NULL DEFAULT '0' COMMENT '用户ID',
+	`follow_user` int(11) unsigned NOT NULL DEFAULT '0' COMMENT '关注的用户ID',
+	`status` tinyint(2) unsigned NOT NULL DEFAULT '0' COMMENT '状态1有效0无效',
+	`created_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+	`updated_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
+	PRIMARY KEY(`id`),
+	KEY `idx_user_follow` (`user_id`, `follow_user`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='UserFollow';
 ```
