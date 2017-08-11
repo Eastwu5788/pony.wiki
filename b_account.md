@@ -56,5 +56,5 @@ CREATE TABLE IF NOT EXISTS `user_follow` (
 	`updated_time` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP COMMENT '修改时间',
 	PRIMARY KEY(`id`),
 	KEY `idx_user_follow` (`user_id`, `follow_user`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='UserFollow';
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户关注表';
 ```
