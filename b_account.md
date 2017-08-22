@@ -57,4 +57,7 @@ CREATE TABLE IF NOT EXISTS `user_follow` (
 	PRIMARY KEY(`id`),
 	KEY `idx_user_follow` (`user_id`, `follow_user`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COMMENT='用户关注表';
+
+
+ALTER TABLE `user_info` ADD COLUMN `ease_mob` varchar(32) NOT NULL DEFAULT '' COMMENT '环信' after `user_id`;
 ```
